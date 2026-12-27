@@ -48,3 +48,5 @@ godot --headless --path . --export-release Web
 
 The fonts [Geist](Assets/Fonts/OFL_geist.txt) and [Metal Mania](Assets/Fonts/OFL_metal_mania.txt) are licensed under the
 SIL Open Font License 1.1.
+
+The Godot logo by Andrea Calabró is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

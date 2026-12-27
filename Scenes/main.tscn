@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/menu.tscn" id="menu"]
 [ext_resource type="PackedScene" path="res://Scenes/sounds.tscn" id="sounds"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/splash.tscn" id="splash"]
 
 [node name="Main" type="Node3D" unique_id=1207922774]
 
@@ -14,3 +15,5 @@
 [node name="Menu" parent="." instance=ExtResource("menu")]
 
 [node name="Sounds" parent="." instance=ExtResource("sounds")]
+
+[node name="Splash" parent="." instance=ExtResource("splash")]
