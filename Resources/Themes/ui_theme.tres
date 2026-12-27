@@ -1,0 +1,142 @@
+[gd_resource type="Theme" format=3 uid="uid://dib44avk410le"]
+
+[ext_resource type="FontFile" uid="uid://dx00eri61aaxc" path="res://Assets/Fonts/inter.ttf" id="inter"]
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.698, 0.0627, 0.949, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="FontVariation" id="semibold"]
+base_font = ExtResource("inter")
+variation_opentype = {
+2003265652: 600
+}
+
+[sub_resource type="FontVariation" id="bold"]
+base_font = ExtResource("inter")
+variation_opentype = {
+2003265652: 700
+}
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+bg_color = Color(0.698, 0.0627, 0.949, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9608, 0.9451, 0.9843, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+bg_color = Color(0.7608, 0.2078, 0.9725, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+bg_color = Color(0.698, 0.0627, 0.949, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+bg_color = Color(0.5725, 0.0353, 0.7882, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0941, 0.0745, 0.1412, 0.92)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="slot"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1725, 0.1412, 0.251, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.698, 0.0627, 0.949, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="FontVariation" id="medium"]
+base_font = ExtResource("inter")
+variation_opentype = {
+2003265652: 500
+}
+
+[resource]
+default_font = SubResource("medium")
+default_font_size = 18
+Badge/base_type = &"PanelContainer"
+Badge/styles/panel = SubResource("badge")
+BadgeLabel/base_type = &"Label"
+BadgeLabel/font_sizes/font_size = 15
+BadgeLabel/fonts/font = SubResource("semibold")
+Button/colors/font_color = Color(0.9608, 0.9451, 0.9843, 1)
+Button/colors/font_focus_color = Color(0.9608, 0.9451, 0.9843, 1)
+Button/colors/font_hover_color = Color(0.9608, 0.9451, 0.9843, 1)
+Button/colors/font_pressed_color = Color(0.9608, 0.9451, 0.9843, 1)
+Button/constants/h_separation = 12
+Button/constants/icon_max_width = 30
+Button/font_sizes/font_size = 24
+Button/fonts/font = SubResource("bold")
+Button/styles/focus = SubResource("focus")
+Button/styles/hover = SubResource("hover")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+Heading/base_type = &"Label"
+Heading/font_sizes/font_size = 32
+Heading/fonts/font = SubResource("bold")
+Label/colors/font_color = Color(0.9608, 0.9451, 0.9843, 1)
+Muted/base_type = &"Label"
+Muted/colors/font_color = Color(0.6667, 0.6196, 0.7765, 1)
+Muted/font_sizes/font_size = 15
+PanelContainer/styles/panel = SubResource("panel")
+Slot/base_type = &"PanelContainer"
+Slot/styles/panel = SubResource("slot")
+Title/base_type = &"Label"
+Title/font_sizes/font_size = 22
+Title/fonts/font = SubResource("semibold")

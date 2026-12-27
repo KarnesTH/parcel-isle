@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://buq0k3px2jvxm"]
+
+[ext_resource type="PackedScene" uid="uid://dbtmjr7kg45x6" path="res://Scenes/Level/level.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="2"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.6157, 0.5608, 0.8627, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7882, 0.7412, 0.9412, 1)
+ambient_light_energy = 0.5
+
+[node name="Main" type="Node3D" unique_id=1207922774]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=537890881]
+environment = SubResource("env")
+
+[node name="Level" parent="." unique_id=29890451 instance=ExtResource("1")]
+
+[node name="Hud" parent="." unique_id=1831278105 instance=ExtResource("2")]

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/game_manager.gd" id="1"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_01.tres" id="2"]
+[ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="3"]
+
+[node name="GameManager" type="Node" node_paths=PackedStringArray("fail_timer")]
+script = ExtResource("1")
+levels = Array[ExtResource("3")]([ExtResource("2")])
+fail_timer = NodePath("FailTimer")
+
+[node name="FailTimer" type="Timer" parent="."]
+wait_time = 1.6
+one_shot = true
+
+[connection signal="timeout" from="FailTimer" to="." method="_on_fail_timer_timeout"]

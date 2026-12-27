@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+
+
+[node name="GoalCounter" type="HBoxContainer"]
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(34, 34)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="."]
+theme_type_variation = &"Title"
+text = "0/3"
+

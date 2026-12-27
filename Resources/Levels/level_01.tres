@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="1"]
+[ext_resource type="Resource" path="res://Resources/Parcels/circle.tres" id="2"]
+[ext_resource type="Script" path="res://Scripts/Resources/parcel_type.gd" id="3"]
+
+[resource]
+script = ExtResource("1")
+title = "Erste Lieferung"
+hint = "Zieh ein Band vom Tor bis zum Lieferwagen."
+size = Vector2i(6, 3)
+docks = Array[Vector2i]([Vector2i(0, 1)])
+trucks = Dictionary[Vector2i, ExtResource("3")]({
+Vector2i(4, 1): ExtResource("2")
+})
+parcels = Array[ExtResource("3")]([ExtResource("2"), ExtResource("2"), ExtResource("2")])
