@@ -293,7 +293,7 @@ func _on_level_loaded(data: LevelData) -> void:
 func _on_state_changed(state: GameManager.State) -> void:
 	set_process(false)
 	match state:
-		GameManager.State.BUILDING:
+		GameManager.State.MENU, GameManager.State.BUILDING:
 			_clear_parcels()
 		GameManager.State.RUNNING:
 			_start()

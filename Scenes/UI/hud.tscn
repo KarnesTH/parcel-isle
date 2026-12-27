@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI/part_slot.tscn" id="6"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/sound.svg" id="7"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/muted.svg" id="8"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/pause.svg" id="9"]
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("top", "index_label", "number_label", "title_label", "goals", "toast", "toast_label", "toolbar", "start_button", "won_panel", "next_button", "sound_button")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("top", "index_label", "number_label", "title_label", "goals", "toast", "toast_label", "toolbar", "start_button", "won_panel", "next_button", "sound_button", "pause_button")]
 script = ExtResource("1")
 goal_scene = ExtResource("2")
 slot_scene = ExtResource("6")
@@ -23,6 +24,7 @@ number_label = NodePath("Margin/Top/TitlePanel/Items/Rows/Number")
 title_label = NodePath("Margin/Top/TitlePanel/Items/Rows/Title")
 goals = NodePath("Margin/Top/TopRight/GoalPanel/Goals")
 sound_button = NodePath("Margin/Top/TopRight/SoundButton")
+pause_button = NodePath("Margin/Top/TopRight/PauseButton")
 toast = NodePath("Margin/Bottom/Toast")
 toast_label = NodePath("Margin/Bottom/Toast/Label")
 toolbar = NodePath("Margin/Bottom/Toolbar")
@@ -96,6 +98,13 @@ toggle_mode = true
 icon = ExtResource("7")
 icon_alignment = 1
 
+[node name="PauseButton" type="Button" parent="Margin/Top/TopRight"]
+custom_minimum_size = Vector2(62, 62)
+tooltip_text = "Pause"
+theme_type_variation = &"RoundButton"
+icon = ExtResource("9")
+icon_alignment = 1
+
 [node name="Bottom" type="VBoxContainer" parent="Margin"]
 size_flags_vertical = 8
 mouse_filter = 2
@@ -139,3 +148,4 @@ text = "Nächstes Level"
 [connection signal="pressed" from="Margin/Bottom/Toolbar/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="Margin/Bottom/WonPanel/Rows/NextButton" to="." method="_on_next_button_pressed"]
 [connection signal="toggled" from="Margin/Top/TopRight/SoundButton" to="." method="_on_sound_button_toggled"]
+[connection signal="pressed" from="Margin/Top/TopRight/PauseButton" to="." method="_on_pause_button_pressed"]

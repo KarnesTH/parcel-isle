@@ -2,6 +2,7 @@ extends Node
 
 signal level_loaded(level: LevelData)
 signal state_changed(state: State)
+signal paused_changed(is_paused: bool)
 signal part_selected(part: PartType)
 signal part_placed(part: PartType, left: int)
 signal part_returned(part: PartType, left: int)
@@ -34,6 +35,23 @@ func _ready() -> void:
 func play() -> void:
 	build()
 	message_sent.emit(level.hint)
+
+
+## Pauses during a level, menus and the won screen have nothing to pause.
+func pause() -> void:
+	if state in [State.BUILDING, State.RUNNING, State.FAILED]:
+		_set_paused(true)
+
+
+func resume() -> void:
+	_set_paused(false)
+
+
+## Returns to the menu and keeps the placed parts of the level.
+func open_menu() -> void:
+	fail_timer.stop()
+	_set_paused(false)
+	_set_state(State.MENU)
 
 
 func restart() -> void:
@@ -123,6 +141,11 @@ func _reset_deliveries() -> void:
 		if type not in _delivered:
 			_delivered[type] = 0
 			parcel_delivered.emit(type, 0)
+
+
+func _set_paused(is_paused: bool) -> void:
+	get_tree().paused = is_paused
+	paused_changed.emit(is_paused)
 
 
 func _set_state(new_state: State) -> void:

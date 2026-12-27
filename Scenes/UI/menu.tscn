@@ -4,9 +4,12 @@
 [ext_resource type="Theme" path="res://Resources/Themes/ui_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://Assets/logo.svg" id="3"]
 
-[node name="Menu" type="CanvasLayer" node_paths=PackedStringArray("start_card", "play_button", "restart_button", "finish_card")]
+[node name="Menu" type="CanvasLayer" node_paths=PackedStringArray("quit_button", "pause_screen", "start_card", "play_button", "restart_button", "finish_card")]
 script = ExtResource("1")
+process_mode = 3
 layer = 2
+quit_button = NodePath("Center/StartCard/Rows/QuitButton")
+pause_screen = NodePath("PauseScreen")
 start_card = NodePath("Center/StartCard")
 play_button = NodePath("Center/StartCard/Rows/PlayButton")
 restart_button = NodePath("Center/StartCard/Rows/RestartButton")
@@ -51,6 +54,10 @@ visible = false
 theme_type_variation = &"GhostButton"
 text = "Von vorn beginnen"
 
+[node name="QuitButton" type="Button" parent="Center/StartCard/Rows"]
+theme_type_variation = &"GhostButton"
+text = "Beenden"
+
 [node name="FinishCard" type="PanelContainer" parent="Center"]
 visible = false
 theme_type_variation = &"Card"
@@ -83,7 +90,42 @@ text = "Projekt anfragen"
 theme_type_variation = &"GhostButton"
 text = "Nochmal spielen"
 
+[node name="PauseScreen" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+color = Color(0.0784, 0.0667, 0.1098, 0.5)
+
+[node name="Center" type="CenterContainer" parent="PauseScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="PauseScreen/Center"]
+theme_type_variation = &"Card"
+
+[node name="Rows" type="VBoxContainer" parent="PauseScreen/Center/Card"]
+custom_minimum_size = Vector2(300, 0)
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="PauseScreen/Center/Card/Rows"]
+theme_type_variation = &"Heading"
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseScreen/Center/Card/Rows"]
+text = "Weiterspielen"
+
+[node name="MenuButton" type="Button" parent="PauseScreen/Center/Card/Rows"]
+theme_type_variation = &"GhostButton"
+text = "Zum Menü"
+
 [connection signal="pressed" from="Center/StartCard/Rows/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Center/StartCard/Rows/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="Center/FinishCard/Rows/ContactButton" to="." method="_on_contact_button_pressed"]
 [connection signal="pressed" from="Center/FinishCard/Rows/AgainButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Center/StartCard/Rows/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="PauseScreen/Center/Card/Rows/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseScreen/Center/Card/Rows/MenuButton" to="." method="_on_menu_button_pressed"]

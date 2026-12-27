@@ -28,6 +28,7 @@ class_name Hud
 @export var won_panel: PanelContainer
 @export var next_button: Button
 @export var sound_button: Button
+@export var pause_button: Button
 
 var _goal_labels: Dictionary[ParcelType, Label] = {}
 var _slots: Dictionary[PartType, Button] = {}
@@ -99,6 +100,7 @@ func _on_state_changed(state: GameManager.State) -> void:
 	start_button.icon = start_icon if is_building else stop_icon
 	won_panel.visible = state == GameManager.State.WON
 	toolbar.visible = not won_panel.visible
+	pause_button.visible = not won_panel.visible
 
 
 func _on_part_selected(part: PartType) -> void:
@@ -129,6 +131,10 @@ func _on_start_button_pressed() -> void:
 
 func _on_next_button_pressed() -> void:
 	GameManager.load_next_level()
+
+
+func _on_pause_button_pressed() -> void:
+	GameManager.pause()
 
 
 func _on_sound_button_toggled(is_muted: bool) -> void:
