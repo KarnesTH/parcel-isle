@@ -4,9 +4,13 @@
 [ext_resource type="Texture2D" path="res://Assets/Icons/goal_circle.svg" id="2"]
 [ext_resource type="PackedScene" path="res://Assets/Models/parcel_circle.glb" id="3"]
 [ext_resource type="PackedScene" path="res://Assets/Models/truck_circle.glb" id="4"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Night/night_parcel_circle.glb" id="5"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Night/night_truck_circle.glb" id="6"]
 
 [resource]
 script = ExtResource("1")
 icon = ExtResource("2")
 parcel_model = ExtResource("3")
 truck_model = ExtResource("4")
+dark_parcel_model = ExtResource("5")
+dark_truck_model = ExtResource("6")

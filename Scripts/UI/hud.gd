@@ -26,6 +26,7 @@ class_name Hud
 @export var toolbar: HFlowContainer
 @export var start_button: Button
 @export var won_panel: PanelContainer
+@export var won_label: Label
 @export var next_button: Button
 @export var sound_button: Button
 @export var pause_button: Button
@@ -36,6 +37,7 @@ var _slots: Dictionary[PartType, Button] = {}
 
 func _ready() -> void:
 	hide()
+	GameManager.style_changed.connect(_on_style_changed)
 	GameManager.level_loaded.connect(_on_level_loaded)
 	GameManager.state_changed.connect(_on_state_changed)
 	GameManager.part_selected.connect(_on_part_selected)
@@ -82,6 +84,10 @@ func _build_slots(level: LevelData) -> void:
 		slot.pressed.connect(GameManager.select_part.bind(part))
 		_slots[part] = slot
 		_on_part_changed(part, level.parts[part])
+
+
+func _on_style_changed(style: WorldStyle) -> void:
+	won_label.text = style.won_title
 
 
 func _on_level_loaded(level: LevelData) -> void:

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WorldStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/world_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Level/scenery_night.tscn" id="2"]
+[ext_resource type="MeshLibrary" path="res://Resources/Tiles/tiles_night.res" id="3"]
+[ext_resource type="Material" path="res://Resources/Tiles/belt_material_night.tres" id="4"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/music_night.ogg" id="5"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/fail_night.wav" id="6"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/metal_mania.woff2" id="7"]
+
+[resource]
+script = ExtResource("1")
+scenery = ExtResource("2")
+tiles = ExtResource("3")
+belt_material = ExtResource("4")
+music = ExtResource("5")
+fail_sound = ExtResource("6")
+title_font = ExtResource("7")
+is_dark = true
+speed = 1.4
+music_volume = -11.0
+title = "Paketgruft"
+description = "Bau die Bänder so, dass jeder Sarg im richtigen Leichenwagen landet."
+won_title = "Ruhet in Frieden!"

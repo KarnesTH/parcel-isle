@@ -4,10 +4,13 @@
 [ext_resource type="Theme" path="res://Resources/Themes/ui_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://Assets/logo.svg" id="3"]
 
-[node name="Menu" type="CanvasLayer" node_paths=PackedStringArray("quit_button", "pause_screen", "start_card", "play_button", "restart_button", "finish_card")]
+[node name="Menu" type="CanvasLayer" node_paths=PackedStringArray("logo", "title_label", "description_label", "quit_button", "pause_screen", "start_card", "play_button", "restart_button", "finish_card")]
 script = ExtResource("1")
 process_mode = 3
 layer = 2
+logo = NodePath("Center/StartCard/Rows/Logo")
+title_label = NodePath("Center/StartCard/Rows/Title")
+description_label = NodePath("Center/StartCard/Rows/Text")
 quit_button = NodePath("Center/StartCard/Rows/QuitButton")
 pause_screen = NodePath("PauseScreen")
 start_card = NodePath("Center/StartCard")
@@ -129,3 +132,4 @@ text = "Zum Menü"
 [connection signal="pressed" from="Center/StartCard/Rows/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="PauseScreen/Center/Card/Rows/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="PauseScreen/Center/Card/Rows/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="gui_input" from="Center/StartCard/Rows/Logo" to="." method="_on_logo_gui_input"]

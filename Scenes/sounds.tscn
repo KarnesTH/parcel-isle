@@ -8,8 +8,9 @@
 [ext_resource type="AudioStream" path="res://Assets/Sounds/fail.wav" id="6"]
 [ext_resource type="AudioStream" path="res://Assets/Sounds/win.wav" id="7"]
 
-[node name="Sounds" type="Node" node_paths=PackedStringArray("place", "remove", "start", "deliver", "fail", "win")]
+[node name="Sounds" type="Node" node_paths=PackedStringArray("music", "place", "remove", "start", "deliver", "fail", "win")]
 script = ExtResource("1")
+music = NodePath("Music")
 place = NodePath("Place")
 remove = NodePath("Remove")
 start = NodePath("Start")
@@ -41,3 +42,4 @@ volume_db = -8.0
 stream = ExtResource("7")
 volume_db = -8.0
 
+[node name="Music" type="AudioStreamPlayer" parent="."]

@@ -1,16 +1,13 @@
 extends Node3D
 class_name Level
 
-@export var tiles: MeshLibrary
 @export var belt_ends_message := "Hier geht es nicht weiter. Bau das Band fertig."
 @export var wrong_truck_message := "Das ist der falsche Wagen."
 @export var full_truck_message := "Der Wagen ist schon voll. Verteil die Pakete."
 @export var bounce_height := 0.08
 @export var fall_time := 0.35
 @export var drive_time := 0.9
-@export var rotor_time := 5.0
-@export var cloud_drift := 0.6
-@export var cloud_time := 7.0
+@export var shake_strength := 0.35
 
 @export_group("Island")
 ## Grass around the working area in tiles.
@@ -35,13 +32,10 @@ class_name Level
 @export var belts: BeltMap
 @export var trucks: Node3D
 @export var parcels: Node3D
-@export var rock: Node3D
-@export var wind_turbine: Node3D
-@export var clouds: Node3D
 @export var camera: Camera3D
-@export var sun: DirectionalLight3D
 
 var _data: LevelData
+var _scenery: Scenery
 var _step := 0
 var _progress := 0.0
 var _active: Array[Parcel] = []
@@ -52,14 +46,14 @@ var _truck_models: Dictionary[Vector3i, Node3D] = {}
 
 func _ready() -> void:
 	set_process(false)
+	GameManager.style_changed.connect(_on_style_changed)
 	GameManager.level_loaded.connect(_on_level_loaded)
 	GameManager.state_changed.connect(_on_state_changed)
 	get_viewport().size_changed.connect(_fit_camera)
-	_animate_scenery()
 
 
 func _process(delta: float) -> void:
-	_progress += minf(delta / _data.tile_time, 1.0)
+	_progress += minf(delta * GameManager.style.speed / _data.tile_time, 1.0)
 	if _progress >= 1.0:
 		_progress -= 1.0
 		_advance()
@@ -106,7 +100,6 @@ func _build_decoration() -> void:
 		_decorate(Vector3i(x, 0, -1 - far), side_decoration)
 	for x in range(0, size.x):
 		_decorate(Vector3i(x, 0, size.y + far), front_decoration)
-	wind_turbine.position.x = size.x + 0.5
 
 
 func _decorate(cell: Vector3i, items: Array[StringName]) -> void:
@@ -116,7 +109,7 @@ func _decorate(cell: Vector3i, items: Array[StringName]) -> void:
 
 func _set_tile(map: GridMap, cell: Vector3i, item: StringName, facing: Vector3i) -> void:
 	var orientation := map.get_orthogonal_index_from_basis(Basis.looking_at(facing))
-	map.set_cell_item(cell, tiles.find_item_by_name(item), orientation)
+	map.set_cell_item(cell, map.mesh_library.find_item_by_name(item), orientation)
 
 
 func _build_trucks() -> void:
@@ -125,10 +118,18 @@ func _build_trucks() -> void:
 	_truck_models.clear()
 	for point in _data.trucks:
 		var cell := belts.to_cell(point)
-		var truck: Node3D = _data.trucks[point].truck_model.instantiate()
+		var truck: Node3D = _get_truck_model(_data.trucks[point]).instantiate()
 		trucks.add_child(truck)
 		truck.transform = Transform3D(Basis.looking_at(Vector3.RIGHT), belts.map_to_local(cell))
 		_truck_models[cell] = truck
+
+
+func _get_truck_model(type: ParcelType) -> PackedScene:
+	return type.dark_truck_model if GameManager.style.is_dark else type.truck_model
+
+
+func _get_parcel_model(type: ParcelType) -> PackedScene:
+	return type.dark_parcel_model if GameManager.style.is_dark else type.parcel_model
 
 
 ## Moves the camera back until the whole island is inside the safe area.
@@ -150,7 +151,7 @@ func _fit_camera() -> void:
 		distance = maxf(distance, absf(corner.y) / limits.y + corner.z)
 	camera.global_position = view_target + view_direction.normalized() * distance
 	camera.far = distance + 40.0
-	sun.directional_shadow_max_distance = distance + 15.0
+	_scenery.sun.directional_shadow_max_distance = distance + 15.0
 
 
 func _start() -> void:
@@ -232,7 +233,7 @@ func _release_parcels() -> void:
 		var parcel := Parcel.new()
 		parcel.type = _data.parcels[first + index]
 		parcel.cell = belts.to_cell(_data.docks[index])
-		parcel.model = parcel.type.parcel_model.instantiate()
+		parcel.model = _get_parcel_model(parcel.type).instantiate()
 		parcels.add_child(parcel.model)
 		_active.append(parcel)
 
@@ -265,24 +266,39 @@ func _send_trucks() -> void:
 		delay += 0.25
 
 
-## Spins the rotor and lets the clouds drift, both run forever.
-func _animate_scenery() -> void:
-	var rotor: Node3D = wind_turbine.get_node("Rotor")
-	var spin := create_tween().set_loops()
-	spin.tween_property(rotor, "rotation:z", -TAU, rotor_time).from(0.0)
-	for cloud: Node3D in clouds.get_children():
-		var x := cloud.position.x
-		var drift := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-		drift.tween_property(cloud, "position:x", x + cloud_drift, cloud_time)
-		drift.tween_property(cloud, "position:x", x, cloud_time)
+func _shake_camera() -> void:
+	var tween := create_tween()
+	for step in range(10, 0, -1):
+		var offset := Vector2.from_angle(randf() * TAU) * shake_strength * step * 0.1
+		tween.tween_property(camera, "h_offset", offset.x, 0.05)
+		tween.parallel().tween_property(camera, "v_offset", offset.y, 0.05)
+	tween.tween_property(camera, "h_offset", 0.0, 0.05)
+	tween.parallel().tween_property(camera, "v_offset", 0.0, 0.05)
+
+
+## Swaps scenery, tiles and trucks, the placed parts stay where they are.
+func _on_style_changed(style: WorldStyle) -> void:
+	if _scenery != null:
+		_scenery.queue_free()
+	_scenery = style.scenery.instantiate()
+	add_child(_scenery)
+	for map: GridMap in [ground, decoration, belts]:
+		map.mesh_library = style.tiles
+	belts.belt_material = style.belt_material
+	if _data == null:
+		return
+	_scenery.fit(_data.size, border)
+	_build_trucks()
+	_fit_camera()
+	if style.is_dark:
+		_shake_camera()
 
 
 func _on_level_loaded(data: LevelData) -> void:
 	_data = data
 	seed(data.decoration_seed)
 	grid.position = Vector3(-data.size.x * 0.5, 0.0, -data.size.y * 0.5)
-	rock.scale = Vector3(data.size.x + border * 2, 1.0, data.size.y + border * 2)
-	clouds.scale = Vector3.ONE * data.size.x / 6.0
+	_scenery.fit(data.size, border)
 	belts.setup(data)
 	_build_ground()
 	_build_decoration()

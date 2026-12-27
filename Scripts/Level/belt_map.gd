@@ -4,12 +4,14 @@ class_name BeltMap
 const DIRECTIONS: Array[Vector3i] = [Vector3i.FORWARD, Vector3i.RIGHT, Vector3i.BACK, Vector3i.LEFT]
 
 @export var belt: PartType
-@export var belt_material: StandardMaterial3D
 @export var belt_height := 0.26
 ## Height of the hop that lets parcels pass each other on a crossing.
 @export var hop_height := 0.45
 @export var marker: Node3D
 @export var no_parts_message := "Davon ist nichts mehr übrig."
+
+## Shared by all belts, assigned by the level together with the tiles.
+var belt_material: StandardMaterial3D
 
 var _level: LevelData
 var _parts: Dictionary[int, PartType] = {}

@@ -1,5 +1,6 @@
 extends Node
 
+signal style_changed(style: WorldStyle)
 signal level_loaded(level: LevelData)
 signal state_changed(state: State)
 signal paused_changed(is_paused: bool)
@@ -14,11 +15,14 @@ enum State { MENU, BUILDING, RUNNING, FAILED, WON, FINISHED }
 const PROGRESS_PATH := "user://progress.cfg"
 
 @export var levels: Array[LevelData] = []
+@export var day: WorldStyle
+@export var night: WorldStyle
 
 @export_group("Nodes")
 @export var fail_timer: Timer
 
 var state := State.MENU
+var style: WorldStyle
 var level_index := 0
 var level: LevelData
 var selected_part: PartType
@@ -29,7 +33,12 @@ var _parcels_left := 0
 
 
 func _ready() -> void:
-	_load_level.call_deferred(_load_progress())
+	_open_world.call_deferred()
+
+
+## Switches between the normal world and the hidden one.
+func toggle_night() -> void:
+	_set_style(day if style == night else night)
 
 
 func play() -> void:
@@ -123,6 +132,16 @@ func fail(reason: String) -> void:
 	message_sent.emit(reason)
 	_set_state(State.FAILED)
 	fail_timer.start()
+
+
+func _open_world() -> void:
+	_set_style(day)
+	_load_level(_load_progress())
+
+
+func _set_style(new_style: WorldStyle) -> void:
+	style = new_style
+	style_changed.emit(style)
 
 
 func _load_level(index: int) -> void:

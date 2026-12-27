@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/world_style.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Level/scenery_day.tscn" id="2"]
+[ext_resource type="MeshLibrary" path="res://Resources/Tiles/tiles.res" id="3"]
+[ext_resource type="Material" path="res://Resources/Tiles/belt_material.tres" id="4"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/music_day.ogg" id="5"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/fail.wav" id="6"]
+[ext_resource type="FontVariation" path="res://Resources/Themes/title_font.tres" id="7"]
+
+[resource]
+script = ExtResource("1")
+scenery = ExtResource("2")
+tiles = ExtResource("3")
+belt_material = ExtResource("4")
+music = ExtResource("5")
+fail_sound = ExtResource("6")
+title_font = ExtResource("7")
+description = "Bau die Bänder so, dass jedes Paket im richtigen Lieferwagen landet."

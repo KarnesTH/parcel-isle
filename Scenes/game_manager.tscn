@@ -12,11 +12,15 @@
 [ext_resource type="Resource" path="res://Resources/Levels/level_08.tres" id="L8"]
 [ext_resource type="Resource" path="res://Resources/Levels/level_09.tres" id="L9"]
 [ext_resource type="Resource" path="res://Resources/Levels/level_10.tres" id="L10"]
+[ext_resource type="Resource" path="res://Resources/Worlds/day.tres" id="day"]
+[ext_resource type="Resource" path="res://Resources/Worlds/night.tres" id="night"]
 
 [node name="GameManager" type="Node" node_paths=PackedStringArray("fail_timer")]
 process_mode = 3
 script = ExtResource("1")
 levels = Array[ExtResource("3")]([ExtResource("2"), ExtResource("L2"), ExtResource("L3"), ExtResource("L4"), ExtResource("L5"), ExtResource("L6"), ExtResource("L7"), ExtResource("L8"), ExtResource("L9"), ExtResource("L10")])
+day = ExtResource("day")
+night = ExtResource("night")
 fail_timer = NodePath("FailTimer")
 
 [node name="FailTimer" type="Timer" parent="."]

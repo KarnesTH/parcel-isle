@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" path="res://Assets/Icons/muted.svg" id="8"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/pause.svg" id="9"]
 
-[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("top", "index_label", "number_label", "title_label", "goals", "toast", "toast_label", "toolbar", "start_button", "won_panel", "next_button", "sound_button", "pause_button")]
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("top", "index_label", "number_label", "title_label", "goals", "toast", "toast_label", "toolbar", "start_button", "won_panel", "won_label", "next_button", "sound_button", "pause_button")]
 script = ExtResource("1")
 goal_scene = ExtResource("2")
 slot_scene = ExtResource("6")
@@ -30,6 +30,7 @@ toast_label = NodePath("Margin/Bottom/Toast/Label")
 toolbar = NodePath("Margin/Bottom/Toolbar")
 start_button = NodePath("Margin/Bottom/Toolbar/StartButton")
 won_panel = NodePath("Margin/Bottom/WonPanel")
+won_label = NodePath("Margin/Bottom/WonPanel/Rows/Heading")
 next_button = NodePath("Margin/Bottom/WonPanel/Rows/NextButton")
 
 [node name="Margin" type="MarginContainer" parent="."]
