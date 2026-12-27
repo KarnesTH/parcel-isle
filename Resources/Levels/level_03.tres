@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Resources/part_type.gd" id="pt"]
+[ext_resource type="Script" path="res://Scripts/Resources/parcel_type.gd" id="pc"]
+[ext_resource type="Resource" path="res://Resources/Parts/belt.tres" id="p_b"]
+[ext_resource type="Resource" path="res://Resources/Parcels/circle.tres" id="t_C"]
+[ext_resource type="Resource" path="res://Resources/Parcels/square.tres" id="t_S"]
+
+[resource]
+script = ExtResource("1")
+title = "Zwei Tore"
+hint = "Jedes Symbol gehört in den Wagen mit demselben Symbol."
+size = Vector2i(7, 5)
+parts = Dictionary[ExtResource("pt"), int]({
+ExtResource("p_b"): 11
+})
+obstacles = Dictionary[Vector2i, StringName]({
+Vector2i(3, 1): &"crates",
+Vector2i(2, 2): &"barrel",
+Vector2i(4, 3): &"forklift"
+})
+docks = Array[Vector2i]([Vector2i(0, 1), Vector2i(0, 3)])
+trucks = Dictionary[Vector2i, ExtResource("pc")]({
+Vector2i(5, 0): ExtResource("t_C"),
+Vector2i(5, 2): ExtResource("t_S")
+})
+parcels = Array[ExtResource("pc")]([ExtResource("t_C"), ExtResource("t_S"), ExtResource("t_C"), ExtResource("t_S"), ExtResource("t_C"), ExtResource("t_S")])
+decoration_seed = 3

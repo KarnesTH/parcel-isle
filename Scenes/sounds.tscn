@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/sounds.gd" id="1"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/place.wav" id="2"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/remove.wav" id="3"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/start.wav" id="4"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/deliver.wav" id="5"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/fail.wav" id="6"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/win.wav" id="7"]
+
+[node name="Sounds" type="Node" node_paths=PackedStringArray("place", "remove", "start", "deliver", "fail", "win")]
+script = ExtResource("1")
+place = NodePath("Place")
+remove = NodePath("Remove")
+start = NodePath("Start")
+deliver = NodePath("Deliver")
+fail = NodePath("Fail")
+win = NodePath("Win")
+
+[node name="Place" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2")
+volume_db = -12.0
+
+[node name="Remove" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3")
+volume_db = -8.0
+
+[node name="Start" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+volume_db = -8.0
+
+[node name="Deliver" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5")
+volume_db = -8.0
+
+[node name="Fail" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6")
+volume_db = -8.0
+
+[node name="Win" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7")
+volume_db = -8.0
+

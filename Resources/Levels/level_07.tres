@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Resources/part_type.gd" id="pt"]
+[ext_resource type="Script" path="res://Scripts/Resources/parcel_type.gd" id="pc"]
+[ext_resource type="Resource" path="res://Resources/Parts/belt.tres" id="p_b"]
+[ext_resource type="Resource" path="res://Resources/Parts/splitter.tres" id="p_w"]
+[ext_resource type="Resource" path="res://Resources/Parcels/circle.tres" id="t_C"]
+
+[resource]
+script = ExtResource("1")
+title = "Halb und halb"
+hint = "Die Weiche schickt Pakete abwechselnd nach links und rechts."
+size = Vector2i(9, 6)
+parts = Dictionary[ExtResource("pt"), int]({
+ExtResource("p_b"): 13,
+ExtResource("p_w"): 1
+})
+obstacles = Dictionary[Vector2i, StringName]({
+Vector2i(4, 2): &"forklift",
+Vector2i(5, 3): &"crates",
+Vector2i(4, 0): &"barrel"
+})
+docks = Array[Vector2i]([Vector2i(0, 2)])
+trucks = Dictionary[Vector2i, ExtResource("pc")]({
+Vector2i(7, 1): ExtResource("t_C"),
+Vector2i(7, 4): ExtResource("t_C")
+})
+parcels = Array[ExtResource("pc")]([ExtResource("t_C"), ExtResource("t_C"), ExtResource("t_C"), ExtResource("t_C"), ExtResource("t_C"), ExtResource("t_C")])
+decoration_seed = 7

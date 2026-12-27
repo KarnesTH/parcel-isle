@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Resources/part_type.gd" id="pt"]
+[ext_resource type="Script" path="res://Scripts/Resources/parcel_type.gd" id="pc"]
+[ext_resource type="Resource" path="res://Resources/Parts/belt.tres" id="p_b"]
+[ext_resource type="Resource" path="res://Resources/Parts/sorter_circle.tres" id="p_c"]
+[ext_resource type="Resource" path="res://Resources/Parcels/circle.tres" id="t_C"]
+[ext_resource type="Resource" path="res://Resources/Parcels/square.tres" id="t_S"]
+
+[resource]
+script = ExtResource("1")
+title = "Gut sortiert"
+hint = "Wähl den Sortierer und tipp aufs Band. Nochmal antippen dreht ihn um."
+size = Vector2i(7, 6)
+parts = Dictionary[ExtResource("pt"), int]({
+ExtResource("p_b"): 8,
+ExtResource("p_c"): 1
+})
+obstacles = Dictionary[Vector2i, StringName]({
+Vector2i(3, 3): &"crates",
+Vector2i(5, 0): &"barrel"
+})
+docks = Array[Vector2i]([Vector2i(0, 2)])
+trucks = Dictionary[Vector2i, ExtResource("pc")]({
+Vector2i(5, 2): ExtResource("t_S"),
+Vector2i(5, 4): ExtResource("t_C")
+})
+parcels = Array[ExtResource("pc")]([ExtResource("t_C"), ExtResource("t_S"), ExtResource("t_S"), ExtResource("t_C"), ExtResource("t_S"), ExtResource("t_C")])
+decoration_seed = 4

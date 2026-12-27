@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dx00eri61aaxc"
-path="res://.godot/imported/inter.ttf-893e15628e1ff5906ce2cc50ce7dd311.fontdata"
+uid="uid://ds360wrk0jx86"
+path="res://.godot/imported/geist.ttf-29426c3be78fdd11be94bdfd6367106a.fontdata"
 
 [deps]
 
-source_file="res://Assets/Fonts/inter.ttf"
-dest_files=["res://.godot/imported/inter.ttf-893e15628e1ff5906ce2cc50ce7dd311.fontdata"]
+source_file="res://Assets/Fonts/geist.ttf"
+dest_files=["res://.godot/imported/geist.ttf-29426c3be78fdd11be94bdfd6367106a.fontdata"]
 
 [params]
 

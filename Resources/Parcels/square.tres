@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ParcelType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/parcel_type.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/goal_square.svg" id="2"]
+[ext_resource type="PackedScene" path="res://Assets/Models/parcel_square.glb" id="3"]
+[ext_resource type="PackedScene" path="res://Assets/Models/truck_square.glb" id="4"]
+
+[resource]
+script = ExtResource("1")
+icon = ExtResource("2")
+parcel_model = ExtResource("3")
+truck_model = ExtResource("4")

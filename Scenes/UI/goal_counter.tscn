@@ -6,7 +6,7 @@
 theme_override_constants/separation = 10
 
 [node name="Icon" type="TextureRect" parent="."]
-custom_minimum_size = Vector2(34, 34)
+custom_minimum_size = Vector2(42, 42)
 expand_mode = 1
 stretch_mode = 5
 

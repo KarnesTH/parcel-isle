@@ -4,8 +4,13 @@ class_name Level
 @export var tiles: MeshLibrary
 @export var belt_ends_message := "Hier geht es nicht weiter. Bau das Band fertig."
 @export var wrong_truck_message := "Das ist der falsche Wagen."
+@export var full_truck_message := "Der Wagen ist schon voll. Verteil die Pakete."
 @export var bounce_height := 0.08
 @export var fall_time := 0.35
+@export var drive_time := 0.9
+@export var rotor_time := 5.0
+@export var cloud_drift := 0.6
+@export var cloud_time := 7.0
 
 @export_group("Island")
 ## Grass around the working area in tiles.
@@ -39,8 +44,9 @@ class_name Level
 var _data: LevelData
 var _step := 0
 var _progress := 0.0
-var _parcel_cells: Dictionary[Node3D, Vector3i] = {}
-var _parcel_types: Dictionary[Node3D, ParcelType] = {}
+var _active: Array[Parcel] = []
+## Parcels per truck, by loading cell.
+var _loads: Dictionary[Vector3i, int] = {}
 var _truck_models: Dictionary[Vector3i, Node3D] = {}
 
 
@@ -49,6 +55,7 @@ func _ready() -> void:
 	GameManager.level_loaded.connect(_on_level_loaded)
 	GameManager.state_changed.connect(_on_state_changed)
 	get_viewport().size_changed.connect(_fit_camera)
+	_animate_scenery()
 
 
 func _process(delta: float) -> void:
@@ -149,6 +156,8 @@ func _fit_camera() -> void:
 func _start() -> void:
 	_step = 0
 	_progress = 0.0
+	_loads.clear()
+	belts.reset_splitters()
 	_release_parcels()
 	_move_parcels()
 	set_process(true)
@@ -157,22 +166,23 @@ func _start() -> void:
 func _clear_parcels() -> void:
 	for parcel in parcels.get_children():
 		parcel.queue_free()
-	_parcel_cells.clear()
-	_parcel_types.clear()
+	_active.clear()
 	belts.scroll_to(0.0)
 
 
 func _move_parcels() -> void:
-	for parcel in _parcel_cells:
-		parcel.transform = belts.get_parcel_pose(_parcel_cells[parcel], _progress)
+	for parcel in _active:
+		parcel.model.transform = belts.get_parcel_pose(
+			parcel.cell, parcel.heading, parcel.exit, _progress
+		)
 	belts.scroll_to(_step + _progress)
 
 
 ## Hands every parcel over to the next cell and releases new ones.
 func _advance() -> void:
 	_step += 1
-	for parcel: Node3D in _parcel_cells.keys():
-		if belts.get_truck(_parcel_cells[parcel]) != null:
+	for parcel: Parcel in _active.duplicate():
+		if belts.get_truck(parcel.cell) != null:
 			_deliver(parcel)
 		else:
 			_pass_on(parcel)
@@ -181,28 +191,34 @@ func _advance() -> void:
 	_release_parcels()
 
 
-func _pass_on(parcel: Node3D) -> void:
-	var cell := _parcel_cells[parcel]
-	var direction := belts.get_exit(cell)
-	if belts.accepts(cell + direction, direction):
-		_parcel_cells[parcel] = cell + direction
+func _pass_on(parcel: Parcel) -> void:
+	var next := parcel.cell + parcel.exit
+	if not belts.accepts(next, parcel.exit):
+		parcel.model.transform = belts.get_parcel_pose(
+			parcel.cell, parcel.heading, parcel.exit, 1.0
+		)
+		_drop(parcel.model, parcel.exit)
+		GameManager.fail(belt_ends_message)
 		return
-	parcel.transform = belts.get_parcel_pose(cell, 1.0)
-	_drop(parcel, direction)
-	GameManager.fail(belt_ends_message)
+	parcel.cell = next
+	parcel.heading = parcel.exit
+	if belts.get_truck(next) == null:
+		parcel.exit = belts.route(next, parcel.heading, parcel.type)
 
 
-func _deliver(parcel: Node3D) -> void:
-	var cell := _parcel_cells[parcel]
-	var type := _parcel_types[parcel]
-	if belts.get_truck(cell) != type:
+func _deliver(parcel: Parcel) -> void:
+	var cell := parcel.cell
+	if belts.get_truck(cell) != parcel.type:
 		GameManager.fail(wrong_truck_message)
 		return
-	_parcel_cells.erase(parcel)
-	_parcel_types.erase(parcel)
-	parcel.queue_free()
+	_loads[cell] = _loads.get(cell, 0) + 1
+	if _loads[cell] > _data.get_capacity(parcel.type):
+		GameManager.fail(full_truck_message)
+		return
+	_active.erase(parcel)
+	parcel.model.queue_free()
 	_bounce(_truck_models[cell])
-	GameManager.deliver(type)
+	GameManager.deliver(parcel.type)
 
 
 ## Every dock releases its next parcel once the previous one has made enough room.
@@ -213,11 +229,12 @@ func _release_parcels() -> void:
 	for index in _data.docks.size():
 		if first + index >= _data.parcels.size():
 			return
-		var type := _data.parcels[first + index]
-		var parcel: Node3D = type.parcel_model.instantiate()
-		parcels.add_child(parcel)
-		_parcel_cells[parcel] = belts.to_cell(_data.docks[index])
-		_parcel_types[parcel] = type
+		var parcel := Parcel.new()
+		parcel.type = _data.parcels[first + index]
+		parcel.cell = belts.to_cell(_data.docks[index])
+		parcel.model = parcel.type.parcel_model.instantiate()
+		parcels.add_child(parcel.model)
+		_active.append(parcel)
 
 
 func _bounce(truck: Node3D) -> void:
@@ -227,11 +244,37 @@ func _bounce(truck: Node3D) -> void:
 
 
 ## Lets a parcel fall off the end of the belt.
-func _drop(parcel: Node3D, direction: Vector3i) -> void:
-	var landing := parcel.position + direction * 0.5
+func _drop(model: Node3D, direction: Vector3i) -> void:
+	var landing := model.position + direction * 0.5
 	landing.y = 0.0
-	var tween := parcel.create_tween().set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	tween.tween_property(parcel, "position", landing, fall_time)
+	var tween := model.create_tween().set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(model, "position", landing, fall_time)
+
+
+## Drives the full trucks off the island one after another.
+func _send_trucks() -> void:
+	var delay := 0.3
+	for truck: Node3D in _truck_models.values():
+		var tween := truck.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.tween_interval(delay)
+		tween.tween_property(truck, "position:x", truck.position.x + border + 0.5, drive_time)
+		tween.parallel().tween_property(truck, "scale", Vector3.ONE * 0.01, 0.3).set_delay(
+			drive_time - 0.3
+		)
+		tween.tween_callback(truck.hide)
+		delay += 0.25
+
+
+## Spins the rotor and lets the clouds drift, both run forever.
+func _animate_scenery() -> void:
+	var rotor: Node3D = wind_turbine.get_node("Rotor")
+	var spin := create_tween().set_loops()
+	spin.tween_property(rotor, "rotation:z", -TAU, rotor_time).from(0.0)
+	for cloud: Node3D in clouds.get_children():
+		var x := cloud.position.x
+		var drift := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+		drift.tween_property(cloud, "position:x", x + cloud_drift, cloud_time)
+		drift.tween_property(cloud, "position:x", x, cloud_time)
 
 
 func _on_level_loaded(data: LevelData) -> void:
@@ -254,3 +297,13 @@ func _on_state_changed(state: GameManager.State) -> void:
 			_clear_parcels()
 		GameManager.State.RUNNING:
 			_start()
+		GameManager.State.WON:
+			_send_trucks()
+
+
+class Parcel:
+	var model: Node3D
+	var type: ParcelType
+	var cell: Vector3i
+	var heading := Vector3i.RIGHT
+	var exit := Vector3i.RIGHT

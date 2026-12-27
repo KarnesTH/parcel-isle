@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Resources/part_type.gd" id="pt"]
+[ext_resource type="Script" path="res://Scripts/Resources/parcel_type.gd" id="pc"]
+[ext_resource type="Resource" path="res://Resources/Parts/belt.tres" id="p_b"]
+[ext_resource type="Resource" path="res://Resources/Parts/sorter_circle.tres" id="p_c"]
+[ext_resource type="Resource" path="res://Resources/Parts/sorter_triangle.tres" id="p_t"]
+[ext_resource type="Resource" path="res://Resources/Parcels/circle.tres" id="t_C"]
+[ext_resource type="Resource" path="res://Resources/Parcels/square.tres" id="t_S"]
+[ext_resource type="Resource" path="res://Resources/Parcels/triangle.tres" id="t_T"]
+
+[resource]
+script = ExtResource("1")
+title = "Letztes Band"
+hint = "Jedes Band zählt. Trenn die Pakete so spät wie möglich."
+size = Vector2i(10, 6)
+parts = Dictionary[ExtResource("pt"), int]({
+ExtResource("p_b"): 12,
+ExtResource("p_c"): 1,
+ExtResource("p_t"): 1
+})
+obstacles = Dictionary[Vector2i, StringName]({
+Vector2i(4, 3): &"crates",
+Vector2i(4, 2): &"pallet",
+Vector2i(2, 1): &"barrel"
+})
+docks = Array[Vector2i]([Vector2i(0, 3)])
+trucks = Dictionary[Vector2i, ExtResource("pc")]({
+Vector2i(8, 1): ExtResource("t_T"),
+Vector2i(8, 3): ExtResource("t_S"),
+Vector2i(8, 5): ExtResource("t_C")
+})
+parcels = Array[ExtResource("pc")]([ExtResource("t_S"), ExtResource("t_T"), ExtResource("t_C"), ExtResource("t_S"), ExtResource("t_C"), ExtResource("t_T")])
+decoration_seed = 9

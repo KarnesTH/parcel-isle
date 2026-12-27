@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cck45gqj1f1ek" path="res://Assets/Models/warehouse.glb" id="7"]
 [ext_resource type="PackedScene" uid="uid://djgaxieldcjg0" path="res://Assets/Models/wind_turbine.glb" id="8"]
 [ext_resource type="PackedScene" uid="uid://di12lqiqdotkk" path="res://Assets/Models/cloud.glb" id="9"]
+[ext_resource type="Resource" path="res://Resources/Parts/belt.tres" id="belt"]
 
 [node name="Level" type="Node3D" unique_id=754943583 node_paths=PackedStringArray("grid", "ground", "decoration", "belts", "trucks", "parcels", "rock", "wind_turbine", "clouds", "camera", "sun")]
 script = ExtResource("1")
@@ -56,6 +57,7 @@ mesh_library = ExtResource("2")
 cell_size = Vector3(1, 1, 1)
 cell_center_y = false
 script = ExtResource("4")
+belt = ExtResource("belt")
 belt_material = ExtResource("5")
 marker = NodePath("Marker")
 

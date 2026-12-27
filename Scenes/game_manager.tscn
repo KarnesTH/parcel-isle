@@ -3,10 +3,19 @@
 [ext_resource type="Script" path="res://Scripts/game_manager.gd" id="1"]
 [ext_resource type="Resource" path="res://Resources/Levels/level_01.tres" id="2"]
 [ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="3"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_02.tres" id="L2"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_03.tres" id="L3"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_04.tres" id="L4"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_05.tres" id="L5"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_06.tres" id="L6"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_07.tres" id="L7"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_08.tres" id="L8"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_09.tres" id="L9"]
+[ext_resource type="Resource" path="res://Resources/Levels/level_10.tres" id="L10"]
 
 [node name="GameManager" type="Node" node_paths=PackedStringArray("fail_timer")]
 script = ExtResource("1")
-levels = Array[ExtResource("3")]([ExtResource("2")])
+levels = Array[ExtResource("3")]([ExtResource("2"), ExtResource("L2"), ExtResource("L3"), ExtResource("L4"), ExtResource("L5"), ExtResource("L6"), ExtResource("L7"), ExtResource("L8"), ExtResource("L9"), ExtResource("L10")])
 fail_timer = NodePath("FailTimer")
 
 [node name="FailTimer" type="Timer" parent="."]

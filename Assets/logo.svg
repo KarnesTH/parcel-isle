@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 36 168 108" role="img" aria-label="Karnes Development">
+  <defs>
+    <linearGradient id="kd-a" x2="0" y2="1">
+      <stop stop-color="#c84cff" />
+      <stop offset="1" stop-color="#9a0bd4" />
+    </linearGradient>
+    <linearGradient id="kd-b" x2="1" y2="1">
+      <stop stop-color="#6d0a9c" />
+      <stop offset="1" stop-color="#9a14d2" />
+    </linearGradient>
+    <linearGradient id="kd-c" x2="1" y2="0">
+      <stop stop-color="#c84cff" />
+      <stop offset="1" stop-color="#dc90ff" />
+    </linearGradient>
+  </defs>
+  <g stroke-width="2.5" stroke-linejoin="round">
+    <path fill="url(#kd-a)" stroke="url(#kd-a)" d="M9 50 28 39v91L9 141z" />
+    <path fill="url(#kd-b)" stroke="url(#kd-b)" d="M35 90h18l22 17v27L35 103z" />
+    <path fill="url(#kd-c)" stroke="url(#kd-c)" d="M35 90V77l40-31v27L53 90z" />
+    <path fill="url(#kd-a)" stroke="url(#kd-a)" d="M80 141h18l18-102H98z" />
+    <path fill="url(#kd-b)" stroke="url(#kd-b)" d="M171 90h-18l-32 23v27l50-37z" />
+    <path fill="url(#kd-c)" stroke="url(#kd-c)" d="M171 90V77l-50-37v27l32 23z" />
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/level_data.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Resources/part_type.gd" id="pt"]
+[ext_resource type="Script" path="res://Scripts/Resources/parcel_type.gd" id="pc"]
+[ext_resource type="Resource" path="res://Resources/Parts/belt.tres" id="p_b"]
+[ext_resource type="Resource" path="res://Resources/Parcels/circle.tres" id="t_C"]
+
+[resource]
+script = ExtResource("1")
+title = "Um die Ecke"
+hint = "Kurven entstehen beim Ziehen von selbst."
+size = Vector2i(6, 5)
+parts = Dictionary[ExtResource("pt"), int]({
+ExtResource("p_b"): 6
+})
+obstacles = Dictionary[Vector2i, StringName]({
+Vector2i(2, 1): &"crates",
+Vector2i(2, 2): &"barrel",
+Vector2i(3, 1): &"pallet"
+})
+docks = Array[Vector2i]([Vector2i(0, 1)])
+trucks = Dictionary[Vector2i, ExtResource("pc")]({
+Vector2i(4, 3): ExtResource("t_C")
+})
+parcels = Array[ExtResource("pc")]([ExtResource("t_C"), ExtResource("t_C"), ExtResource("t_C")])
+decoration_seed = 2

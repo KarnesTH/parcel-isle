@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PartType" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/part_type.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/sorter_triangle.png" id="2"]
+[ext_resource type="Resource" path="res://Resources/Parcels/triangle.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+kind = 3
+title = "Sortierer"
+icon = ExtResource("2")
+tile = &"sorter_right_triangle"
+mirrored_tile = &"sorter_left_triangle"
+parcel_type = ExtResource("3")

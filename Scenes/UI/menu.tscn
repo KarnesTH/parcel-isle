@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/menu.gd" id="1"]
+[ext_resource type="Theme" path="res://Resources/Themes/ui_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/logo.svg" id="3"]
+
+[node name="Menu" type="CanvasLayer" node_paths=PackedStringArray("start_card", "play_button", "restart_button", "finish_card")]
+script = ExtResource("1")
+layer = 2
+start_card = NodePath("Center/StartCard")
+play_button = NodePath("Center/StartCard/Rows/PlayButton")
+restart_button = NodePath("Center/StartCard/Rows/RestartButton")
+finish_card = NodePath("Center/FinishCard")
+
+[node name="Center" type="CenterContainer" parent="."]
+theme = ExtResource("2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="StartCard" type="PanelContainer" parent="Center"]
+theme_type_variation = &"Card"
+
+[node name="Rows" type="VBoxContainer" parent="Center/StartCard"]
+theme_override_constants/separation = 14
+
+[node name="Logo" type="TextureRect" parent="Center/StartCard/Rows"]
+custom_minimum_size = Vector2(0, 64)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/StartCard/Rows"]
+theme_type_variation = &"Display"
+text = "Paketinsel"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Center/StartCard/Rows"]
+custom_minimum_size = Vector2(340, 0)
+theme_type_variation = &"Body"
+text = "Bau die Bänder so, dass jedes Paket im richtigen Lieferwagen landet."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PlayButton" type="Button" parent="Center/StartCard/Rows"]
+text = "Spielen"
+
+[node name="RestartButton" type="Button" parent="Center/StartCard/Rows"]
+visible = false
+theme_type_variation = &"GhostButton"
+text = "Von vorn beginnen"
+
+[node name="FinishCard" type="PanelContainer" parent="Center"]
+visible = false
+theme_type_variation = &"Card"
+
+[node name="Rows" type="VBoxContainer" parent="Center/FinishCard"]
+theme_override_constants/separation = 14
+
+[node name="Logo" type="TextureRect" parent="Center/FinishCard/Rows"]
+custom_minimum_size = Vector2(0, 64)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/FinishCard/Rows"]
+theme_type_variation = &"Heading"
+text = "Alle Pakete sind da!"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Center/FinishCard/Rows"]
+custom_minimum_size = Vector2(400, 0)
+theme_type_variation = &"Body"
+text = "Danke fürs Spielen! Dir schwebt auch ein eigenes Projekt vor? Erzähl Karnes Development davon."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ContactButton" type="Button" parent="Center/FinishCard/Rows"]
+text = "Projekt anfragen"
+
+[node name="AgainButton" type="Button" parent="Center/FinishCard/Rows"]
+theme_type_variation = &"GhostButton"
+text = "Nochmal spielen"
+
+[connection signal="pressed" from="Center/StartCard/Rows/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Center/StartCard/Rows/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Center/FinishCard/Rows/ContactButton" to="." method="_on_contact_button_pressed"]
+[connection signal="pressed" from="Center/FinishCard/Rows/AgainButton" to="." method="_on_restart_button_pressed"]
